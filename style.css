@@ -39,7 +39,7 @@ h1, h2, h3, h4 {
     padding: 0 20px;
 }
 
-/* ===== Header Styles ===== */
+/* ===== Header Styles with Logo ===== */
 header {
     background-color: rgba(255, 255, 255, 0.95);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -47,7 +47,7 @@ header {
     width: 100%;
     top: 0;
     z-index: 1000;
-    padding: 15px 0;
+    padding: 10px 0;
     transition: var(--transition);
 }
 
@@ -57,31 +57,50 @@ header {
     align-items: center;
 }
 
-.logo {
+.logo-container {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
+    gap: 15px;
 }
 
-.logo h1 {
-    font-size: 1.8rem;
+.logo-img {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.church-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text h1 {
+    font-size: 1.6rem;
     color: var(--primary);
     line-height: 1.2;
     margin-bottom: 0;
 }
 
-.logo h1 span {
+.logo-text h1 span {
     display: block;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
 }
 
-.logo p {
-    font-size: 0.8rem;
+.logo-text p {
+    font-size: 0.7rem;
     color: var(--accent);
     font-weight: 500;
-    margin-top: 5px;
-    letter-spacing: 1px;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
 }
 
 nav ul {
@@ -155,7 +174,7 @@ nav ul li a:hover::after {
     align-items: center;
     text-align: center;
     color: white;
-    margin-top: 80px;
+    margin-top: 90px;
     animation: fadeIn 1.5s ease-out;
 }
 
@@ -410,7 +429,7 @@ section {
     background-color: #e6c12e;
 }
 
-/* ===== Footer Styles ===== */
+/* ===== Footer Styles with Logo ===== */
 footer {
     background-color: #111;
     color: #aaa;
@@ -424,22 +443,41 @@ footer {
     margin-bottom: 40px;
 }
 
-.footer-logo h3 {
+.footer-logo-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-logo-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.footer-logo-text h3 {
     color: white;
-    font-size: 1.8rem;
-    margin-bottom: 10px;
+    font-size: 1.4rem;
+    margin-bottom: 5px;
 }
 
 .footer-logo .tagline {
     color: var(--secondary);
     font-weight: 500;
-    font-size: 0.9rem;
-    margin-bottom: 15px;
+    font-size: 0.8rem;
+    margin-bottom: 0;
 }
 
-.footer-logo .description {
+.description {
     font-size: 0.9rem;
     line-height: 1.5;
+    color: #aaa;
 }
 
 .footer-links h4,
@@ -546,11 +584,25 @@ footer {
     padding-top: 30px;
     border-top: 1px solid #333;
     text-align: center;
-    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.copyright-logo {
+    margin-bottom: 15px;
+}
+
+.small-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    opacity: 0.7;
 }
 
 .copyright p {
     margin-bottom: 10px;
+    font-size: 0.9rem;
 }
 
 .footer-links a {
@@ -558,6 +610,7 @@ footer {
     text-decoration: none;
     margin: 0 10px;
     transition: var(--transition);
+    font-size: 0.9rem;
 }
 
 .footer-links a:hover {
@@ -599,6 +652,14 @@ footer {
     .footer-content {
         grid-template-columns: repeat(2, 1fr);
     }
+    
+    .logo-text h1 {
+        font-size: 1.4rem;
+    }
+    
+    .logo-text h1 span {
+        font-size: 1rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -608,7 +669,7 @@ footer {
     
     nav {
         position: fixed;
-        top: 80px;
+        top: 90px;
         left: -100%;
         width: 100%;
         background-color: white;
@@ -629,6 +690,10 @@ footer {
         margin: 0 0 15px 0;
     }
     
+    .hero {
+        margin-top: 90px;
+    }
+    
     .hero h2 {
         font-size: 2.2rem;
     }
@@ -639,6 +704,15 @@ footer {
     
     .footer-content {
         grid-template-columns: 1fr;
+    }
+    
+    .logo-container {
+        gap: 10px;
+    }
+    
+    .logo-img {
+        width: 60px;
+        height: 60px;
     }
 }
 
@@ -651,15 +725,24 @@ footer {
         font-size: 2rem;
     }
     
-    .logo h1 {
-        font-size: 1.4rem;
+    .logo-text h1 {
+        font-size: 1.2rem;
     }
     
-    .logo h1 span {
+    .logo-text h1 span {
+        font-size: 0.9rem;
+    }
+    
+    .logo-text p {
+        font-size: 0.6rem;
+    }
+    
+    .footer-logo-text h3 {
         font-size: 1.1rem;
     }
     
-    .footer-logo h3 {
-        font-size: 1.4rem;
+    .logo-img {
+        width: 50px;
+        height: 50px;
     }
 }
